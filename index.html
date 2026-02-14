@@ -70,9 +70,26 @@
             transition: background-color 0.3s ease;
             cursor: pointer;
             border: none;
+            margin: 5px;
         }
         .button:hover {
             background-color: #a0855b;
+        }
+        .keypad-button {
+            width: 50px;
+            height: 50px;
+            font-size: 1.2em;
+            margin: 5px;
+            border-radius: 50%;
+            background-color: #d4c5a9;
+            color: #5d4e37;
+            border: 2px solid #8b6f47;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .keypad-button:hover {
+            background-color: #8b6f47;
+            color: #f5f1e8;
         }
         .intro {
             text-align: center;
@@ -84,6 +101,32 @@
         .intro p {
             font-size: 1.2em;
             margin-bottom: 30px;
+        }
+        .password-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .password-box {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #d4c5a9;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.5em;
+            font-family: 'Crimson Text', serif;
+            background-color: #ffffff;
+            pointer-events: none; /* Prevent direct input */
+        }
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            justify-items: center;
+            margin-bottom: 20px;
+            max-width: 200px;
+            margin: 0 auto;
         }
         .title-page {
             text-align: center;
@@ -138,6 +181,16 @@
             .intro {
                 padding: 30px 10px;
             }
+            .password-box {
+                width: 35px;
+                height: 35px;
+                font-size: 1.2em;
+            }
+            .keypad-button {
+                width: 40px;
+                height: 40px;
+                font-size: 1em;
+            }
             .share-section input {
                 width: 80%;
             }
@@ -150,7 +203,28 @@
         <section class="intro">
             <h1>Welcome to My Heartfelt Narrative</h1>
             <p>Dear reader, in the quiet moments of reflection, stories of love unfold like delicate petals. This is my personal journey, shared with sincerity and warmth. Embark on this tale of connection and discovery.</p>
-            <button class="button" onclick="revealContent()">Read Chapter 1</button>
+            <div class="password-container">
+                <input type="text" class="password-box" id="digit1" value="♥" readonly>
+                <input type="text" class="password-box" id="digit2" value="♥" readonly>
+                <input type="text" class="password-box" id="digit3" value="♥" readonly>
+                <input type="text" class="password-box" id="digit4" value="♥" readonly>
+                <input type="text" class="password-box" id="digit5" value="♥" readonly>
+                <input type="text" class="password-box" id="digit6" value="♥" readonly>
+            </div>
+            <div class="keypad">
+                <button class="keypad-button" onclick="enterDigit('1')">1</button>
+                <button class="keypad-button" onclick="enterDigit('2')">2</button>
+                <button class="keypad-button" onclick="enterDigit('3')">3</button>
+                <button class="keypad-button" onclick="enterDigit('4')">4</button>
+                <button class="keypad-button" onclick="enterDigit('5')">5</button>
+                <button class="keypad-button" onclick="enterDigit('6')">6</button>
+                <button class="keypad-button" onclick="enterDigit('7')">7</button>
+                <button class="keypad-button" onclick="enterDigit('8')">8</button>
+                <button class="keypad-button" onclick="enterDigit('9')">9</button>
+                <button class="keypad-button" onclick="enterDigit('0')">0</button>
+                <button class="keypad-button" onclick="clearPassword()">Clear</button>
+                <button class="keypad-button" onclick="checkPassword()">♥</button>
+            </div>
         </section>
 
         <!-- Hidden Content: Header, Title Page, Main Sections, Share, Footer -->
@@ -210,14 +284,37 @@
     </div>
 
     <script>
-        // Function to reveal the hidden content
-        function revealContent() {
-            const content = document.getElementById('main-content');
-            content.style.display = 'block';
-            // Scroll to the title page after revealing
-            setTimeout(() => {
-                document.getElementById('title-page').scrollIntoView({ behavior: 'smooth' });
-            }, 100);
+        let currentDigit = 0;
+        const digits = ['digit1', 'digit2', 'digit3', 'digit4', 'digit5', 'digit6'];
+
+        // Function to enter a digit
+        function enterDigit(digit) {
+            if (currentDigit < 6) {
+                document.getElementById(digits[currentDigit]).value = digit;
+                currentDigit++;
+            }
+        }
+
+        // Function to clear password
+        function clearPassword() {
+            digits.forEach(id => document.getElementById(id).value = '♥');
+            currentDigit = 0;
+        }
+
+        // Function to check password and reveal content
+        function checkPassword() {
+            const password = digits.map(id => document.getElementById(id).value).join('');
+            if (password === "031925") {
+                const content = document.getElementById('main-content');
+                content.style.display = 'block';
+                // Scroll to the title page after revealing
+                setTimeout(() => {
+                    document.getElementById('title-page').scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+            } else {
+                alert("opsss! mali. bleeeee!");
+                clearPassword();
+            }
         }
 
         // Set the share link on page load (will be set when content is revealed)
@@ -235,7 +332,6 @@
         }
 
         // Call setShareLink when content is revealed
-        // Since it's called on reveal, we can add it there
         // But to keep it simple, set it on load, assuming the link is static
         window.onload = setShareLink;
     </script>
